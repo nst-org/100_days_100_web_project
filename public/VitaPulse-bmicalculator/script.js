@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', () => {
   let currentBmi = 22.9;
   let chartInstance = null;
   let activeChartTab = 'bmi'; // 'bmi' or 'weight'
+  const MAX_HISTORY = 50; // newest records kept; older ones drop off the bottom
 
   // --- DOM ELEMENTS ---
   const themeToggle = document.getElementById('themeToggle');
@@ -472,8 +473,8 @@ document.addEventListener('DOMContentLoaded', () => {
     // Prepend to history logs
     history.unshift(newRecord);
     
-    // Keep max 20 entries for dashboard visualization
-    if (history.length > 50) {
+    // Keep the newest MAX_HISTORY records so the table and chart stay readable
+    if (history.length > MAX_HISTORY) {
       history.pop();
     }
 
@@ -746,7 +747,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ]);
     });
 
-    const csvContent = "data:text/csv;charset=utf-8," 
+    const csvContent = "data:text/csv;charset=utf-8,"
       + csvRows.map(e => e.map(val => `"${val}"`).join(",")).join("\n");
 
     const encodedUri = encodeURI(csvContent);
