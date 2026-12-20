@@ -337,6 +337,7 @@ function initImageLoading() {
   images.forEach(img => {
     img.addEventListener('error', (e) => {
       const card = e.target.closest('.destination-card');
+      if (!card) return;
       const destination = card.dataset.destination;
       
       // Try fallback image if available
